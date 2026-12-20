@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>wetterguy – plan your outdoor activity</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="app">
+
+    <!-- Top bar: name, location, help, preferences -->
+    <header class="topbar">
+      <div class="logo">wetterguy</div>
+      <button id="location" class="location" title="Change location">📍 <span id="location-name">Hannover</span> ✎</button>
+      <div class="topbar-buttons">
+        <button id="btn-help" class="icon-btn" title="Help / tutorial">?</button>
+        <button id="btn-settings" class="icon-btn" title="Preferences">⚙</button>
+      </div>
+    </header>
+
+    <!-- Left: activities -->
+    <aside class="activities">
+      <h2>Activity</h2>
+      <!-- One button opens the list of all activities (activities.js) -->
+      <button id="activity-toggle" class="activity-toggle" aria-expanded="false" aria-controls="activity-list">Choose activity ▾</button>
+      <ul id="activity-list" class="activity-list" hidden></ul>
+      <button id="btn-add-activity" class="add-activity">+ Own activity</button>
+    </aside>
+
+    <!-- Center: weather icon, character, speech bubble -->
+    <main id="scene" class="scene">
+      <div id="weather-icon" class="weather-icon"></div>
+      <div id="character" class="character"></div>
+      <div id="speech-bubble" class="speech-bubble"></div>
+    </main>
+
+    <!-- Right: weather details for the selected hour -->
+    <aside id="weather-details" class="details">
+      <h2>Weather details</h2>
+    </aside>
+
+    <!-- Bottom: day tabs and timeline -->
+    <section class="time-area">
+      <div id="day-tabs" class="day-tabs"></div>
+      <div id="timeline" class="timeline"></div>
+    </section>
+
+  </div>
+
+  <!-- Dialogs (tutorial, preferences, own activity, location) are shown here -->
+  <div id="dialog-layer" class="dialog-layer" hidden></div>
+
+  <!-- Order matters: app.js comes last and starts everything -->
+  <script src="js/weather.js"></script>
+  <script src="js/activities.js"></script>
+  <script src="js/timeline.js"></script>
+  <script src="js/character.js"></script>
+  <script src="js/dialogs.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
