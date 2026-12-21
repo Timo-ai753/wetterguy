@@ -1,9 +1,7 @@
 // weather.js – weather data from Open-Meteo and the "best time" logic.
-// Open-Meteo is free and needs no API key: https://open-meteo.com
 
 const FORECAST_URL = "https://api.open-meteo.com/v1/forecast";
 
-// Fills App.hours with 3 days of hourly weather.
 // If the API cannot be reached, demo data is used (Wizard-of-Oz fallback).
 async function loadForecast(lat, lon) {
   const params = new URLSearchParams({
@@ -75,13 +73,16 @@ function scoreHour(h, act) {
   if (h.day === 0 && h.hour < new Date().getHours()) return 0;   // no stars in the past
 
   const tempMin = act.tempMin, tempMax = act.tempMax;
-  // TO BE IMPLEMENTED (week 5): adapt to the user's preferences ("I feel cold easily")
+  // TO BE IMPLEMENTED: adapt to the user's preferences ("I feel cold easily")
 
   let score = 100;
   if (h.feelsLike < tempMin) score -= (tempMin - h.feelsLike) * 6;
   if (h.feelsLike > tempMax) score -= (h.feelsLike - tempMax) * 6;
   score -= h.rain * (act.rainOk ? 0.3 : 0.9);
   if (h.wind > 20) score -= (h.wind - 20) * (act.windOk ? 0.5 : 2);
+  // Own activities can say that sun or clouds are not ok
+  if (act.sunOk === false && h.isDay && h.code <= 2) score -= 30;
+  if (act.cloudOk === false && h.code >= 3 && h.code <= 48) score -= 30;
   if (!h.isDay) score -= 25;                          // daylight is better
   return Math.max(0, Math.round(score));
 }
@@ -98,7 +99,7 @@ function findBestTimes(hours, act) {
   return best;
 }
 
-// TO BE IMPLEMENTED (week 5): findCity(name) – search another city with the Open-Meteo geocoding API
+// TO BE IMPLEMENTED: findCity(name) – search another city with the Open-Meteo geocoding API
 
 // Weather code -> short text and symbol (WMO codes used by Open-Meteo)
 function describeWeather(code) {

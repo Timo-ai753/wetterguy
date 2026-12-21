@@ -2,7 +2,7 @@
 // and the weather details panel.
 // Outfit and recommendation text come from the SAME function (chooseOutfit),
 // so they can never contradict each other (problem found in the paper prototype test).
-// TO BE IMPLEMENTED (week 5): "Why this time?" explanation, voice, compare places.
+// TO BE IMPLEMENTED: "Why this time?" explanation, voice, compare places.
 
 const OUTFITS = {
   rain:   { file: "img/outfits/rain-jacket.svg",   label: "Rain jacket + long pants" },

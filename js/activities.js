@@ -1,6 +1,6 @@
-// activities.js – the activity button list on the left.
+// activities.js – the activity button list.
 // One button shows the chosen activity. Clicking it opens the list of ALL activities
-// (the four default ones and the user's own ones). "+ Own activity" stays below.
+// "+ Own activity" stays below.
 
 let activityMenuOpen = false;
 
@@ -38,13 +38,39 @@ function renderActivityList() {
     const li = document.createElement("li");
     const btn = document.createElement("button");
     btn.className = "activity" + (App.state.activity === key ? " selected" : "");
-    btn.textContent = act.icon + "  " + act.label + (act.own ? "  (own)" : "");
+    btn.textContent = act.icon + "  " + act.label;
     btn.setAttribute("aria-pressed", App.state.activity === key);
     btn.addEventListener("click", () => {
       setActivityMenu(false);
       selectActivity(key);
     });
     li.appendChild(btn);
+    li.appendChild(deleteButton(key, act));
     list.appendChild(li);
   });
+}
+
+function deleteButton(key, act) {
+  const btn = document.createElement("button");
+  btn.className = "delete-activity";
+  btn.textContent = "Delete";
+  btn.setAttribute("aria-label", "Delete " + act.label);
+  btn.addEventListener("click", e => {
+    e.stopPropagation();   // keep the list open
+    callIfReady("openDeleteDialog", key);   // asks first (dialogs.js)
+  });
+  return btn;
+}
+
+function deleteActivity(key) {
+  const wasOwn = App.activities[key].own;
+  delete App.activities[key];
+  if (wasOwn) callIfReady("saveOwnActivities");
+  else callIfReady("saveDeletedActivity", key);   // default activities stay deleted after a reload
+  if (App.state.activity === key) {   // the deleted activity was the chosen one
+    App.state.activity = null;
+    App.scores = [];
+    App.best = [];
+  }
+  App.update();
 }
