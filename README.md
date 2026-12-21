@@ -14,7 +14,10 @@ the chosen activity. Weather data comes from the Open-Meteo API.
 - Live weather for Hannover from Open-Meteo (demo data without internet)
 - Activity button: one click shows the list of all activities
 - Choose an activity → the best time of the day is marked with ★ on the timeline
-- "+ Own activity": add your own activity (e.g. football); it appears in the activity list and is saved in the browser
+- "+ Own activity": add your own activity (e.g. football); it appears in the activity list with a fitting icon and is saved in the browser
+- Own activities can say whether rain, sun, clouds or wind are ok; this changes the best time
+- Each activity can only be added once
+- "Delete" button for every activity, with a confirmation dialog
 - Click an hour on the timeline to see its weather
 - The character changes its outfit; the speech bubble gives the recommendation
 - Day tabs: today, tomorrow, day after tomorrow
@@ -36,7 +39,7 @@ js/weather.js       Open-Meteo data + best-time logic
 js/activities.js    activity button list
 js/timeline.js      day tabs, timeline, star, marker
 js/character.js     character, outfits, speech bubble, weather details
-js/dialogs.js       tutorial, own activity, previews of planned dialogs
+js/dialogs.js       tutorial, own activity, delete confirmation, previews of planned dialogs
 img/outfits/        outfit drawings (SVG)
 docs/screenshots/   screenshots for the wiki
 ```

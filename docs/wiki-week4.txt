@@ -16,7 +16,7 @@ As asked for this week, we built the core scenario of our paper prototype (choos
 
 {{teaching:w26:gmci:group39:w4_02_activity_list.jpg?600|}}
 
-**2. Activity list:** one button opens the list of all activities. "+ Own activity" is always visible below.
+**2. Activity list:** one button opens the list of all activities. Every activity has a "Delete" button, which asks for confirmation first. "+ Own activity" is always visible below.
 
 {{teaching:w26:gmci:group39:w4_03_best_time.jpg?600|}}
 
@@ -28,11 +28,11 @@ As asked for this week, we built the core scenario of our paper prototype (choos
 
 {{teaching:w26:gmci:group39:w4_05_own_activity.jpg?600|}}
 
-**5. Own activity:** users add an activity with its ideal temperature and whether rain or wind is ok.
+**5. Own activity:** users add an activity with its ideal temperature and whether rain, sun, clouds or wind are ok. An activity that is already in the list cannot be added again.
 
 {{teaching:w26:gmci:group39:w4_06_own_activity_in_list.jpg?600|}}
 
-**6. Own activity in the list:** the new activity (Football) appears in the activity list next to the others and gets its own best time.
+**6. Own activity in the list:** the new activity (Football) appears in the activity list next to the others, with a fitting icon, and gets its own best time.
 
 {{teaching:w26:gmci:group39:w4_07_to_be_implemented.jpg?600|}}
 
@@ -42,16 +42,19 @@ As asked for this week, we built the core scenario of our paper prototype (choos
 ^ Change ^ Reason ^
 | Activities are in a button list that opens on click | The list grows when users add their own activities; one button keeps the page tidy and always shows the chosen activity |
 | The marker jumps to the ★ right after choosing an activity, and the best time is written in the speech bubble | In the paper test the star was found late |
+| Every activity can be deleted, but a dialog asks "Are you sure you want to delete …?" first | Users can correct mistakes such as a typing error; the confirmation prevents accidental deletion (Norman: error prevention) |
+| An activity cannot be added twice; a message explains why | Prevents duplicate entries and gives direct feedback (Norman: constraints, feedback) |
+| Own activities get an icon that fits their name (e.g. ⚽ for football) | The activity is recognised faster in the list |
 | Outfit and text are created by the same function | In the paper test the outfit card and the speech bubble contradicted each other |
 | The tutorial has only 3 cards and a "Skip" button | The tutorial and dialogs at the start took the test users a long time |
 | Planned features are visible but marked "TO BE IMPLEMENTED" | Users and tutors see the whole concept (Norman: visibility) |
 
 === Hurdles, limitations, learnings ===
   * Hurdles: splitting the code so that four people can work in parallel without Git conflicts (we agreed on shared function names and one file per person); converting the Open-Meteo data into hours per day.
-  * Limitations: the recommendation uses simple rules (temperature, rain, wind, daylight); only Hannover; the marker can only be moved by clicking; own activities are only saved in the browser.
+  * Limitations: the recommendation uses simple rules (temperature, rain, sun, clouds, wind, daylight); only Hannover; the marker can only be moved by clicking; own activities are only saved in the browser; icons are only found for known English names.
   * Learnings: a fixed structure (shared state + one file per feature) makes it easy to extend the prototype; testing with real weather data showed cases our paper prototype did not cover (e.g. no good time on a whole day).
 
-=== Next steps (week 5) ===
+=== Next steps ===
   * Drag the marker along the timeline, show all good hours in green
   * "Why this time?" explanation and voice output
   * Preferences and change of location (dialogs already prepared)
@@ -62,9 +65,9 @@ As asked for this week, we built the core scenario of our paper prototype (choos
 ^ Task ^ Member ^
 | Page structure (index.html), app start and shared state (app.js) | Timo Fedler |
 | Open-Meteo data and best-time logic (weather.js) | Timo Fedler |
-| Layout and design (style.css) | Nino Xiang |
+| Layout and design (style.css) | Yamsi Herman |
 | Timeline, star, marker, day tabs (timeline.js) | Nino Xiang |
-| Activity button list (activities.js) | Yamsi Herman |
+| Activity button list with delete button (activities.js) | Yamsi Herman |
 | Character, outfits (SVG), speech bubble, weather details (character.js) | Yamsi Herman |
-| Tutorial, own activity, previews of planned dialogs (dialogs.js) | Yamsi Herman |
+| Tutorial, own activity, delete confirmation, previews of planned dialogs (dialogs.js) | Yamsi Herman |
 | README, screenshots, wiki documentation | Timo Biller |
