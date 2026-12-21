@@ -235,7 +235,7 @@ h2 { font-size: 1rem; margin: 0 0 12px; color: var(--muted); text-transform: upp
 .details-table td:last-child { text-align: right; }
 .step { color: var(--muted); font-size: .85rem; }
 
-/* Preview of dialogs that are planned for week 5 */
+/* Preview of dialogs that are planned for Next */
 .planned-fields { padding: 10px 14px; border: 1px dashed var(--line); border-radius: 8px; color: var(--muted); }
 .planned-fields p { margin: 4px 0; }
 .bubble-todo { font-size: .85rem; color: var(--muted); }

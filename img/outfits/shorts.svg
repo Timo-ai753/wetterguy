@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 220" role="img" aria-label="Character in T-shirt and shorts">
+  <!-- arms (bare) -->
+  <path d="M44 72 L26 118" stroke="#f1c9a5" stroke-width="10" stroke-linecap="round"/>
+  <path d="M96 72 L114 118" stroke="#f1c9a5" stroke-width="10" stroke-linecap="round"/>
+  <!-- legs (bare below shorts) -->
+  <path d="M58 140 L54 200" stroke="#f1c9a5" stroke-width="12" stroke-linecap="round"/>
+  <path d="M82 140 L86 200" stroke="#f1c9a5" stroke-width="12" stroke-linecap="round"/>
+  <!-- T-shirt -->
+  <path d="M42 66 Q70 56 98 66 L104 86 L94 90 L94 126 L46 126 L46 90 L36 86 Z" fill="#f2a541" stroke="#1f2d3d" stroke-width="2"/>
+  <!-- shorts -->
+  <path d="M46 124 L94 124 L96 152 L74 152 L70 136 L66 152 L44 152 Z" fill="#e0607e" stroke="#1f2d3d" stroke-width="2"/>
+  <!-- shoes -->
+  <ellipse cx="52" cy="204" rx="11" ry="6" fill="#1f2d3d"/><ellipse cx="88" cy="204" rx="11" ry="6" fill="#1f2d3d"/>
+  <circle cx="70" cy="38" r="20" fill="#f1c9a5" stroke="#1f2d3d" stroke-width="2"/><circle cx="63" cy="36" r="2" fill="#1f2d3d"/><circle cx="77" cy="36" r="2" fill="#1f2d3d"/><path d="M62 46 Q70 52 78 46" fill="none" stroke="#1f2d3d" stroke-width="2" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 220" role="img" aria-label="Character in long tights and a light jacket">
+  <!-- arms in sleeves -->
+  <path d="M44 72 L26 118" stroke="#2f6f9f" stroke-width="12" stroke-linecap="round"/>
+  <path d="M96 72 L114 118" stroke="#2f6f9f" stroke-width="12" stroke-linecap="round"/>
+  <!-- long tights -->
+  <path d="M58 126 L54 200" stroke="#1f2d3d" stroke-width="14" stroke-linecap="round"/>
+  <path d="M82 126 L86 200" stroke="#1f2d3d" stroke-width="14" stroke-linecap="round"/>
+  <!-- light jacket with zip -->
+  <path d="M42 66 Q70 56 98 66 L98 132 L42 132 Z" fill="#2f6f9f" stroke="#1f2d3d" stroke-width="2"/>
+  <line x1="70" y1="62" x2="70" y2="132" stroke="#cfe3f2" stroke-width="2"/>
+  <ellipse cx="52" cy="204" rx="11" ry="6" fill="#f2a541"/><ellipse cx="88" cy="204" rx="11" ry="6" fill="#f2a541"/>
+  <circle cx="70" cy="38" r="20" fill="#f1c9a5" stroke="#1f2d3d" stroke-width="2"/><circle cx="63" cy="36" r="2" fill="#1f2d3d"/><circle cx="77" cy="36" r="2" fill="#1f2d3d"/><path d="M62 46 Q70 52 78 46" fill="none" stroke="#1f2d3d" stroke-width="2" stroke-linecap="round"/>
+</svg>
